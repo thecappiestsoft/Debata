@@ -1,5 +1,7 @@
 # DEBATA! – Arena Argumentów
 
+🌐 **Opis, zrzuty ekranu i wskazówki dla nauczycieli:** [Debata – Arena Argumentów na CappySoft.pl](https://cappysoft.pl/2026/11/08/debata-arena-argumentow/)
+
 Aplikacja webowa do prowadzenia debat oksfordzkich na lekcjach języka polskiego.
 Czysty HTML + CSS + JavaScript: bez frameworków, bez kroku budowania, bez serwera.
 
