@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* node tools/room-test.js [debata|telefony|wejscie]   Debata bez pokoju i z głosowaniem z telefonów. Chrome lub Edge, bez internetu. */
+/* node tools/room-test.js [debata|telefony|wejscie|falszywy]   Debata bez pokoju i z głosowaniem z telefonów. Chrome lub Edge, bez internetu. */
 'use strict';
 const path = require('path'), { run, wait } = require('./browser.js'), ROOT = path.resolve(process.env.APP || path.join(__dirname, '..'));
 const txt = 'document.body.innerText', a = n => `document.querySelector('[data-a=${n}]').click()`, stage = t => `S.current.stageIdx=S.current.stages.findIndex(s=>s.type==='${t}');render();0`;
@@ -29,5 +29,11 @@ run(ROOT, {
     const T = await boot(b); await start(T); const P = await host(T, b, 3); await T.ev(`document.querySelector('.mback .mbtns .btn').click()`); await T.ev(a('roomAsk')); await vote(P, ['P', 'P', 'O']); await T.reload(); await T.until('typeof Room!=="undefined"&&Room.host&&document.querySelector("#roomCount")', 15000); ok(await T.ev('document.querySelector("#roomCount").textContent.startsWith("3")'), 'prowadzący po odświeżeniu: pokój, głosowanie i głosy');
     await P[0].reload(); await P[0].until(txt + '.includes("Głos oddany")', 15000); ok(true, 'telefon po odświeżeniu pamięta głos'); await T.ev(a('roomClose')); await T.until(txt + '.includes("Za mało głosów")'); ok(await T.ev('!S.current.votesBefore'), 'mniej niż 5 głosów: wynik ukryty');
     ok(await P[0].ev(`JSON.parse(localStorage.getItem(KEY)||'{}').current==null`), 'telefon nie zapisuje debaty'); await P[0].click('Wyjdź'); await P[0].until('document.querySelector(".tiles")'); ok(true, 'wyjście wraca do aplikacji'); await T.ev('Room.host.end()'); await T.until('!Room.host&&!document.querySelector("#roomChip")'); ok(await T.ev(`!!document.querySelector('[data-a=roomOpen]')`), 'zamknięcie pokoju'); await P[1].until(txt + '.includes("Pokój jest zamknięty")'); ok(true, 'telefon widzi zamknięcie');
+  },
+  /** Pokój prowadzony przez obcą osobę nie może uruchomić kodu na telefonie. */
+  async falszywy(b, ok) {
+    const T = await boot(b); await start(T); const [p] = await host(T, b, 1);
+    await T.ev(`(x=>{Room.host.setState({lang:x});Room.host.openRound({question:x,options:[{id:x,text:x},{id:'P',text:'b'}],meta:{k:x,d:x}})})('"><img src=x onerror=window.__zle=1>');0`); await p.until('document.querySelectorAll("#guest [data-v]").length===2'); await wait(300);
+    ok(await p.ev('!window.__zle&&!document.querySelector("#guest img")&&S.settings.lang==="pl"'), 'obce znaczniki tylko jako tekst');
   }
 });
