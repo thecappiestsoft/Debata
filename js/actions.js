@@ -101,7 +101,7 @@ A.qaSave = () => { const d=S.current, q=$('#qaQ').value.trim(), a=$('#qaA').valu
 A.qaDel = (ds) => { S.current.qa.splice(+ds.i,1); save(); render(); };
 /* vote */
 A.vote = (ds) => { const v=S.current.votes; v[ds.k]=Math.max(0,(v[ds.k]||0)+(+ds.s)); save(); render(); };
-A.voteMode = (ds) => { S.current.voteMode=ds.m; ui.anon='cover'; if(ds.m==='anon') S.current.hideVotes=true; save(); render(); };
+A.voteMode = (ds) => { S.current.voteMode=ds.m; S.current.voteSet=true; ui.anon='cover'; if(ds.m==='anon') S.current.hideVotes=true; save(); render(); };
 A.anonNext = () => { ui.anon='choose'; render(); };
 A.anonVote = (ds) => { S.current.votes[ds.k]++; ui.anon='cover'; save(); render(); toast('Głos został oddany. Dziękujemy!'); };
 A.voteReset = () => requireTeacher(()=>confirmBox('Wyzerować wszystkie głosy?',()=>{ S.current.votes={P:0,O:0,U:0}; save(); render(); }));

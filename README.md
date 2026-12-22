@@ -16,6 +16,16 @@ Czysty HTML + CSS + JavaScript: bez frameworków, bez kroku budowania, bez serwe
 
 Dane zapisują się w `localStorage` przeglądarki pod kluczem `debata-arena-v1`.
 
+### Głos publiczności z telefonów (dodatek)
+
+W etapie „Otwarcie debaty” kliknij „Otwórz pokój”. Publiczność dołącza kodem albo QR i odpowiada na jedno pytanie: czy zgadzasz się z tezą? To samo pytanie wraca w etapie „Głosowanie publiczności”, a aplikacja porównuje wyniki i pokazuje, która drużyna przekonała więcej osób. Porównanie trafia też do raportu i eksportu CSV.
+
+- Głosy są anonimowe, także dla osoby prowadzącej. Wynik pojawia się od 5 głosów, a pierwszy zostaje ukryty do końca debaty.
+- Bez kont i imion. Treść jest szyfrowana, a serwery pośredniczące widzą tylko zaszyfrowane dane.
+- Tylko ta funkcja wymaga internetu. Liczenie rąk i głosowanie przy komputerze działają jak wcześniej.
+- Pytania od publiczności nie idą przez telefony: aplikacja ma jeden ekran, zwykle na rzutniku, więc nie byłoby gdzie ich najpierw przejrzeć.
+- Połączenie: [KapiRoom](https://github.com/thecappiestsoft/KapiRoom) (`js/kapi-room.js`, kopia modułu, nie zmieniać tutaj). Test: `node tools/room-test.js` (Chrome albo Edge).
+
 ---
 
 ## Struktura plików
@@ -27,6 +37,7 @@ debata/
 ├── css/
 │   ├── base.css            Zmienne kolorów (:root), typografia, wszystkie komponenty
 │   ├── dark.css            Tryb ciemny + wygląd przełącznika motywu
+│   ├── room.css            Głosowanie z telefonów
 │   └── print.css           Wydruk raportu / PDF
 └── js/
     ├── data.js             Stałe: tezy (PL), kategorie, kryteria, odznaki, wydarzenia, pytania, zwroty, czasy
@@ -50,6 +61,8 @@ debata/
     │   └── tournament.js   Turniej
     ├── actions.js          Wszystkie akcje przycisków (obiekt A)
     ├── events.js           Obsługa kliknięć, pól formularzy, klawiatury
+    ├── kapi-room.js        Moduł połączenia (kopia z repozytorium KapiRoom)
+    ├── room.js             Głosowanie publiczności z telefonów
     └── main.js             Start aplikacji
 ```
 

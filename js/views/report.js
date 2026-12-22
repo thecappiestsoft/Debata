@@ -47,7 +47,7 @@ VIEWS.report = () => {
      <div class="small muted">${fdate(d.startedAt||d.created)} · ${d.mode==='quick'?'szybka debata':'pełna debata'} · czas trwania: ${dur}</div></div><div class="logo" style="color:var(--hd)">DEBATA<b style="color:var(--gold)">!</b></div></div>
      <div style="margin-top:.8rem">${thesisBlock(d.thesis.text,true)}</div></div>
    <div class="card">${sec(1,'Wynik debaty')}<div class="verdict">
-     <div class="vcard"><div class="small muted">Głosowanie publiczności</div><div class="big">${vw==='P'||vw==='O'?esc(teamName(d,vw)):vw==='draw'?'Remis':'Brak głosów'}</div>${voteBars(Object.assign({},d,{hideVotes:false}))}</div>
+     <div class="vcard"><div class="small muted">Głosowanie publiczności</div><div class="big">${vw==='P'||vw==='O'?esc(teamName(d,vw)):vw==='draw'?'Remis':'Brak głosów'}</div>${voteBars(Object.assign({},d,{hideVotes:false}))}${Room.swing(d)}</div>
      <div class="vcard"><div class="small muted">Werdykt jury</div><div class="big">${d.jury.confirmed?(d.jury.winner==='draw'?'Remis':esc(teamName(d,d.jury.winner))):'Niezatwierdzony'}</div>
       ${d.scoring?`<p>Wynik ważony (skala 1–5):<br><span class="tag P">${esc(teamName(d,'P'))}: ${r1(juryTotal(d,'P'))}</span> <span class="tag O">${esc(teamName(d,'O'))}: ${r1(juryTotal(d,'O'))}</span></p>`:''}
       ${!d.jury.confirmed?'<p class="small muted">Werdykt jury nie został zatwierdzony, dlatego nie jest ogłaszany.</p>':''}</div></div>
@@ -82,6 +82,7 @@ function csvOf(d){
   for(const t of ['P','O']){ add('Drużyna '+teamWord(t),'Nazwa',teamName(d,t)); for(let i=1;i<=d.speakers;i++) add('Drużyna '+teamWord(t),i+'. mówca',speakerOf(d,t,i)); }
   d.people.filter(p=>['marshal','juror','aud'].includes(p.role)).forEach(p=>add('Role',roleLabel(d,p.role),p.name));
   add('Głosowanie','Za propozycją',d.votes.P); add('Głosowanie','Za opozycją',d.votes.O); add('Głosowanie','Niezdecydowani',d.votes.U);
+  if(d.votesBefore){ const b=d.votesBefore; add('Głosowanie przed debatą','Za tezą',b.P); add('Głosowanie przed debatą','Przeciw tezie',b.O); add('Głosowanie przed debatą','Bez zdania',b.U); }
   add('Jury','Werdykt',d.jury.confirmed?(d.jury.winner==='draw'?'remis':teamName(d,d.jury.winner)):'niezatwierdzony');
   const av=juryAvg(d); CRIT.forEach(([k,n])=>{ add('Kryteria – '+teamName(d,'P'),n,av.P[k]==null?'':r1(av.P[k])); add('Kryteria – '+teamName(d,'O'),n,av.O[k]==null?'':r1(av.O[k])); });
   add('Jury','Wynik ważony '+teamName(d,'P'),r1(juryTotal(d,'P'))); add('Jury','Wynik ważony '+teamName(d,'O'),r1(juryTotal(d,'O')));

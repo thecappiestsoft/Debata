@@ -12,3 +12,4 @@ applyTheme();
 startI18n();
 if(S.view.name==='report' && !S.history.some(h=>h.id===S.view.id)) S.view={name:'home'};
 render();
+Room.boot();

@@ -1,0 +1,24 @@
+/* DEBATA! – Arena Argumentów | css/room.css
+   Głosowanie z telefonów: pasek w etapie, porównanie przed i po, ekran telefonu. */
+.roombox{margin:1rem 0 .4rem;padding:.9rem 1rem;border:1px solid var(--gold);border-radius:12px;background:var(--goldl);text-align:center}
+.roombox h4{margin:0 0 .3rem}
+.roomnum{font-family:var(--serif);font-size:2.6rem;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+#roomChip{border-color:var(--gold2);font-variant-numeric:tabular-nums}
+.kr-box{--kr-bg:var(--paper);--kr-fg:var(--ink);--kr-accent:var(--P);--kr-accent-fg:#fff;--kr-muted:var(--muted);--kr-error:var(--bad);--kr-line:var(--line);--kr-font:1rem/1.45 var(--sans)}
+.swingbox{margin-top:1rem;border-top:1px solid var(--line);padding-top:.6rem;break-inside:avoid}
+.swing{display:grid;grid-template-columns:3.2rem 1fr 3rem;gap:.2rem .5rem;align-items:center;margin:.5rem 0;font-size:.9rem}
+.swing .lb{grid-column:1/-1;font-weight:600}
+.swing .tr{height:14px;background:var(--paper2);border-radius:5px;overflow:hidden}
+.swing .fl{height:100%;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.swing .v{text-align:right;font-variant-numeric:tabular-nums}
+.swing .sw-t{color:var(--muted)}
+.joinrow{text-align:center;margin:0 0 1rem}
+body.is-guest>:not(#guest):not(#toasts){display:none!important}
+#guest{flex:1;display:flex;flex-direction:column;width:100%;max-width:600px;margin:0 auto;background:var(--paper)}
+#guest header{background:#16233f;color:#fff;padding:.7rem 1rem;border-bottom:4px double var(--gold2)}
+#guest main{flex:1;padding:1.4rem 1rem}
+#guest h1{font-size:1.45rem;line-height:1.35}
+#guest .g-list{display:grid;gap:.7rem;margin:1.2rem 0}
+#guest .g-list .btn{min-height:60px;font-size:1.1rem}
+#guest footer{padding:.7rem 1rem 1rem;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;align-items:center;font-size:.85rem}
+#guest footer a{color:var(--muted)}

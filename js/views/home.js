@@ -19,6 +19,7 @@ VIEWS.home = () => {
     ${tile('teacher','🔑','Panel nauczyciela','Czasy, kryteria, wydarzenia specjalne, PIN, kopia zapasowa.','§')}
     ${tile('library','📚','Biblioteka tez',`${S.theses.length} tez w ${Object.keys(CATS).length} kategoriach, własne zestawy tematyczne.`,'§')}
    </div>
+   <p class="joinrow"><button class="btn ghost" data-a="roomJoin">📱 ${L('Mam kod: dołączam do publiczności','I have a code: join the audience')}</button></p>
    <div class="card"><div class="sec-t"><span class="par">❦</span> Ostatnie debaty</div>
     ${hist.length ? hist.map(histItem).join('') : '<p class="empty">Nie przeprowadzono jeszcze żadnej debaty.</p>'}
     ${S.history.length>5?`<button class="btn sm ghost" data-a="nav" data-v="history">Cała historia (${S.history.length})</button>`:''}

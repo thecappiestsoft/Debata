@@ -40,7 +40,7 @@ function tasksHtml(d,st){ const T=stageTasks(d,st); if(!T.length) return ''; con
   return `<ul class="tasks">${T.map((x,i)=>`<li><label><input type="checkbox" data-bind="current.ticks.${st.key}.${i}" ${tk[i]?'checked':''}> ${esc(x)}</label></li>`).join('')}</ul>`; }
 function stageBody(d,st){
   switch(st.type){
-    case 'open': return d.marshalApp ? `<div class="sec-t"><span class="par">❧</span> Scenariusz marszałka</div><div class="script">${esc(marshalScript(d))}</div>${tasksHtml(d,st)}` : `<div class="sec-t"><span class="par">❧</span> Zadania marszałka – ${esc((d.people.find(p=>p.role==='marshal')||{}).name||'marszałek')}</div>${tasksHtml(d,st)}<p class="small muted">Na ekranie widoczna jest teza i nazwy drużyn.</p>`;
+    case 'open': return Room.panel(d,'before') + (d.marshalApp ? `<div class="sec-t"><span class="par">❧</span> Scenariusz marszałka</div><div class="script">${esc(marshalScript(d))}</div>${tasksHtml(d,st)}` : `<div class="sec-t"><span class="par">❧</span> Zadania marszałka – ${esc((d.people.find(p=>p.role==='marshal')||{}).name||'marszałek')}</div>${tasksHtml(d,st)}<p class="small muted">Na ekranie widoczna jest teza i nazwy drużyn.</p>`);
     case 'speech': case 'closing': return `<div class="sec-t"><span class="par">❧</span> Zadania mówcy</div>${tasksHtml(d,st)}${speakerPlan(d,st)}`;
     case 'qa': return qaBody(d,st);
     case 'rebuttal': return rebuttalBody(d,st);
@@ -80,17 +80,18 @@ function rebuttalBody(d,st){
 function voteBars(d){ const v=d.votes, tot=v.P+v.O+v.U||0; const pc=x=>tot?Math.round(x/tot*100):0;
   return `<div class="bars">${[['P',teamName(d,'P'),'var(--P)'],['U','Niezdecydowani','#8b877c'],['O',teamName(d,'O'),'var(--O)']].map(([k,l,c])=>`<div class="bar"><span class="lb">${esc(l)}</span><span class="tr"><span class="fl" style="width:${pc(v[k])}%;background:${c};display:block"></span></span><span class="v">${v[k]} (${pc(v[k])}%)</span></div>`).join('')}</div><p class="small muted center">Oddano głosów: ${tot}</p>`; }
 function voteBody(d){
-  const anon = d.voteMode==='anon';
-  const opt = `<div class="row noprint" style="justify-content:center;margin-bottom:.5rem"><div class="tabs" style="margin:0">${[['counter','Liczenie głosów (ręce w górę)'],['anon','Głosowanie anonimowe przy komputerze']].map(([k,l])=>`<button class="${d.voteMode===k?'on':''}" data-a="voteMode" data-m="${k}">${l}</button>`).join('')}</div></div>`;
+  const anon = d.voteMode==='anon', phone = d.voteMode==='phone' || !!(Room.host && !d.voteSet);
+  const opt = `<div class="row noprint" style="justify-content:center;margin-bottom:.5rem"><div class="tabs" style="margin:0">${[['counter','Liczenie głosów (ręce w górę)'],['anon','Głosowanie anonimowe przy komputerze'],['phone',L('Telefony','Phones')]].map(([k,l])=>`<button class="${(phone?'phone':d.voteMode)===k?'on':''}" data-a="voteMode" data-m="${k}">${l}</button>`).join('')}</div></div>`;
   let body;
-  if(anon){
+  if(phone) body = Room.panel(d,'after');
+  else if(anon){
     body = ui.anon==='choose' ? `<div class="anon"><h3>Na którą drużynę głosujesz?</h3><div class="row" style="justify-content:center"><button class="btn P lg" data-a="anonVote" data-k="P">${esc(teamName(d,'P'))}</button><button class="btn lg" data-a="anonVote" data-k="U">Niezdecydowany/a</button><button class="btn O lg" data-a="anonVote" data-k="O">${esc(teamName(d,'O'))}</button></div></div>`
       : `<div class="anon"><h3>Głosowanie anonimowe</h3><p>Podejdź do komputera i kliknij, aby oddać głos. Ekran ukryje wybór po zagłosowaniu.</p><button class="btn gold lg" data-a="anonNext">Oddaję głos</button><p class="small" style="opacity:.75">Liczba oddanych głosów: ${d.votes.P+d.votes.O+d.votes.U}</p></div>`;
   } else {
     body = `<div class="votes">${[['P',teamName(d,'P')],['U','Niezdecydowani'],['O',teamName(d,'O')]].map(([k,l])=>`<div class="vbox ${k}"><div class="l">${esc(l)}</div><div class="c">${d.hideVotes?'?':d.votes[k]}</div><div class="row noprint" style="justify-content:center;margin-top:.5rem"><button class="btn sm" data-a="vote" data-k="${k}" data-s="-1" aria-label="Odejmij głos">−1</button><button class="btn" data-a="vote" data-k="${k}" data-s="1">+1 głos</button></div></div>`).join('')}</div>`;
   }
   return `${opt}${body}<div class="row noprint" style="justify-content:center"><label class="small"><input type="checkbox" data-bind="current.hideVotes" data-rr ${d.hideVotes?'checked':''}> Ukryj wyniki do końca głosowania</label><button class="btn sm ghost danger" data-a="voteReset">Wyzeruj głosy</button></div>
-   ${d.hideVotes?'<p class="center small muted">Wyniki są ukryte.</p>':voteBars(d)}
+   ${d.hideVotes?'<p class="center small muted">Wyniki są ukryte.</p>':phone&&!(d.votes.P+d.votes.O+d.votes.U)?'':voteBars(d)+Room.swing(d)}
    <p class="small muted center">Wynik publiczności jest prezentowany osobno i nie musi być zgodny z oceną jury.</p>`;
 }
 function scaleBtns(path,val,cls){ return `<span class="scale">${[1,2,3,4,5].map(v=>`<button class="${+val===v?'on '+cls:''}" data-a="setScore" data-p="${path}" data-v="${v}" aria-label="${v}">${v}</button>`).join('')}</span>`; }
@@ -123,7 +124,7 @@ function juryVerdict(d){
 }
 function summaryBody(d){
   const vw=voteWinner(d.votes);
-  return `<div class="verdict"><div class="vcard"><div class="small muted">Głosowanie publiczności</div><div class="big">${vw==='P'||vw==='O'?esc(teamName(d,vw)):vw==='draw'?'Remis':'Brak głosów'}</div>${voteBars(d)}</div>
+  return `<div class="verdict"><div class="vcard"><div class="small muted">Głosowanie publiczności</div><div class="big">${vw==='P'||vw==='O'?esc(teamName(d,vw)):vw==='draw'?'Remis':'Brak głosów'}</div>${voteBars(d)}${Room.swing(d)}</div>
    <div class="vcard"><div class="small muted">Werdykt jury</div><div class="big">${d.jury.confirmed?(d.jury.winner==='draw'?'Remis':esc(teamName(d,d.jury.winner))):'Niezatwierdzony'}</div>${d.scoring?`<p class="small">Wynik ważony: ${esc(teamName(d,'P'))} ${r1(juryTotal(d,'P'))} · ${esc(teamName(d,'O'))} ${r1(juryTotal(d,'O'))}</p>`:''}${!d.jury.confirmed?'<p class="small muted">Aplikacja nie ogłasza zwycięzcy jury bez zatwierdzenia. Wróć do etapu „Ocena jury”, aby zatwierdzić werdykt.</p>':''}</div></div>
    <div class="center" style="margin-top:1rem"><button class="btn gold lg" data-a="finish">Zakończ debatę i pokaż raport</button></div>`;
 }
