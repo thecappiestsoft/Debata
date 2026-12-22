@@ -27,4 +27,4 @@ function tick(){
   const C=339.3, frac = t.dur>0 ? clamp(r/t.dur,0,1) : 0; ring.setAttribute('stroke-dashoffset', r<0 ? 0 : C*(1-frac));
   if(t.running){ const prev=t._last; if(prev!=null){ if(prev>10 && r<=10 && r>0) beep(660,160); if(prev>0 && r<=0){ beep(880,320); setTimeout(()=>beep(660,420),380); } } t._last=r; }
 }
-setInterval(tick, 250);
+addEventListener('load', () => setInterval(tick, 250));   // dopiero po wczytaniu wszystkich skryptów
