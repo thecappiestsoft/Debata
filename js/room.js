@@ -1,10 +1,10 @@
 /* DEBATA! – Arena Argumentów | js/room.js
    Głosowanie publiczności z telefonów (dodatek): ten sam głos o tezie przed debatą i po niej.
    Głosy są anonimowe, wynik „przed” zostaje ukryty do głosowania po debacie. Bez pokoju aplikacja działa jak dotąd.
-   Połączenie: js/kapi-room.js (kopia modułu KapiRoom, nie zmieniać tutaj). */
+   Połączenie: js/kapi-room.js (kopia modułu CappyRoom, nie zmieniać tutaj). */
 'use strict';
 const Room = (() => {
-  const KR = window.KapiRoom, MIN = 5;   // mniej głosów = wynik ukryty, żeby nikogo nie dało się rozpoznać
+  const KR = window.CappyRoom, MIN = 5;   // mniej głosów = wynik ukryty, żeby nikogo nie dało się rozpoznać
   let host=null, guest=null, opening=false;
   function opts(){
     const q=new URLSearchParams(location.search), o={app:'debata',lang:lang(),nicks:'generated',minResults:MIN};
@@ -48,9 +48,9 @@ const Room = (() => {
   }
   function box(title,fill){ const w=modal(title,'<div class="kr-box"></div>'), ui=fill(w.querySelector('.kr-box'),w); new MutationObserver((m,o)=>{ if(!w.isConnected){ o.disconnect(); if(ui&&ui.destroy) ui.destroy(); } }).observe(document.body,{childList:true}); }
   const showCode = () => { if(host) box(L('Dołączanie telefonem','Join with a phone'),el=>KR.ui.host(el,host,{lang:lang()})); };
-  const showJoin = () => problem() ? toast(KR?KR.errorText(problem(),lang()):'KapiRoom','bad') : box(L('Mam kod pokoju','I have a room code'),(el,w)=>KR.ui.join(el,opts(),{lang:lang(),onJoin:r=>{ w.remove(); useGuest(r); }}));
+  const showJoin = () => problem() ? toast(KR?KR.errorText(problem(),lang()):'CappyRoom','bad') : box(L('Mam kod pokoju','I have a room code'),(el,w)=>KR.ui.join(el,opts(),{lang:lang(),onJoin:r=>{ w.remove(); useGuest(r); }}));
   async function open(){
-    if(host) return showCode(); if(opening) return; if(problem()) return toast(KR?KR.errorText(problem(),lang()):'KapiRoom','bad');
+    if(host) return showCode(); if(opening) return; if(problem()) return toast(KR?KR.errorText(problem(),lang()):'CappyRoom','bad');
     opening=true; try{ useHost(await KR.create(opts())); render(); showCode(); }catch(e){ err(e); } opening=false;
   }
   function ask(k){

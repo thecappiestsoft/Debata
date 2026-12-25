@@ -24,7 +24,7 @@ W etapie „Otwarcie debaty” kliknij „Otwórz pokój”. Publiczność doł�
 - Bez kont i imion. Treść jest szyfrowana, a serwery pośredniczące widzą tylko zaszyfrowane dane.
 - Tylko ta funkcja wymaga internetu. Liczenie rąk i głosowanie przy komputerze działają jak wcześniej.
 - Pytania od publiczności nie idą przez telefony: aplikacja ma jeden ekran, zwykle na rzutniku, więc nie byłoby gdzie ich najpierw przejrzeć.
-- Połączenie: [KapiRoom](https://github.com/thecappiestsoft/KapiRoom) (`js/kapi-room.js`, kopia modułu, nie zmieniać tutaj). Test: `node tools/room-test.js` (Chrome albo Edge).
+- Połączenie: [CappyRoom](https://github.com/thecappiestsoft/CappyRoom) (`js/kapi-room.js`, kopia modułu, nie zmieniać tutaj). Test: `node tools/room-test.js` (Chrome albo Edge).
 
 ---
 
@@ -61,7 +61,7 @@ debata/
     │   └── tournament.js   Turniej
     ├── actions.js          Wszystkie akcje przycisków (obiekt A)
     ├── events.js           Obsługa kliknięć, pól formularzy, klawiatury
-    ├── kapi-room.js        Moduł połączenia (kopia z repozytorium KapiRoom)
+    ├── kapi-room.js        Moduł połączenia (kopia z repozytorium CappyRoom)
     ├── room.js             Głosowanie publiczności z telefonów
     └── main.js             Start aplikacji
 ```
