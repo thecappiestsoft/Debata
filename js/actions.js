@@ -9,7 +9,7 @@ A.home = () => go('home');
 A.theme = (ds) => { if(themeNow()===ds.t) return; S.settings.theme=ds.t; save(); applyTheme(); renderNav(); toast(ds.t==='dark'?L('Motyw ciemny','Dark theme'):L('Motyw jasny','Light theme')); };
 A.lang = (ds) => { if(lang()===ds.l) return; S.settings.lang=ds.l; save(); $('.foot').innerHTML=ORIG.foot; $('.brand').innerHTML=ORIG.brand; render(); if(isEN()) trTree(document.body); toast(L('Język: polski','Language: English')); };
 A.nav = (ds) => { if(ds.v==='debate') return A.resume(); go(ds.v); };
-A.sheet = () => { ui.sheet=!ui.sheet; $('#drawer')&&$('#drawer').classList.toggle('open',ui.sheet); };
+A.sheet = () => { ui.sheet=!ui.sheet; const d=$('#drawer'); if(d){ d.classList.toggle('open',ui.sheet); if(ui.sheet){ A.sheet.z=document.activeElement; setTimeout(()=>{ const b=d.querySelector('button'); b&&b.focus(); },260); } else { const z=A.sheet.z&&A.sheet.z.isConnected?A.sheet.z:document.querySelector('main [data-a=sheet]'); if(z) z.focus(); } } };
 function startNew(mode){ const mk=()=>{ S.current=newDebate(mode); ui.juror=null; go('setup'); }; if(S.current && S.current.phase!=='setup') confirmBox('Trwa inna debata. Rozpoczęcie nowej spowoduje jej porzucenie (bez zapisu w historii). Kontynuować?', mk, 'Porzuć i rozpocznij nową', 'danger'); else mk(); }
 A.newFull = () => startNew('full');
 A.newQuick = () => startNew('quick');
