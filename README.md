@@ -149,3 +149,9 @@ Po każdej zmianie przejdź w przeglądarce cały scenariusz:
 2. Debata: wszystkie etapy → głosowanie → ocena jury → raport.
 3. Przełącz PL → EN i jasny → ciemny na kilku ekranach.
 4. Sprawdź konsolę przeglądarki (F12): nie powinno być błędów.
+
+## Program na Windows, macOS i Linux
+
+Gotowe wersje, które działają bez internetu i przeglądarki, są w [wydaniach](https://github.com/thecappiestsoft/Debata/releases/latest). Nie mają płatnego podpisu, więc przy pierwszym uruchomieniu system pokaże ostrzeżenie.
+
+Buduje je GitHub Actions z folderu [`desktop/`](desktop): podnieś wersję w `desktop/package.json`, scal zmianę i dodaj tag z tym samym numerem, np. `v1.0.1`. Paczki trafią do szkicu wydania.
